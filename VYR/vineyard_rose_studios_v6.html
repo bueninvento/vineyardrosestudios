@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="lang-en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vineyard Rose Studios — Architecture & Interior Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --white:#FFFFFF;
+  --off-white:#F9F8F6;
+  --light:#F2EFE9;
+  --stone:#E0D9CF;
+  --taupe:#B8AA98;
+  --brown:#8C6E52;
+  --dark-brown:#5C4033;
+  --dark:#1E1A17;
+  --text:#2D2520;
+  --muted:#7A6E65;
+  --accent:#8C6E52;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--white);color:var(--text);font-weight:300;overflow-x:hidden}
+.lang-en .es{display:none}
+.lang-es .en{display:none}
+
+nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--stone);padding:0 5vw}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:72px}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none}
+.nav-brand-logo{height:56px;width:auto;object-fit:contain}
+.nav-brand-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;letter-spacing:0.08em;color:var(--dark);line-height:1.2}
+.nav-brand-name span{display:block;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:300}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.25s;font-weight:400}
+.nav-links a:hover{color:var(--dark)}
+.lang-toggle{display:flex;border:1px solid var(--stone);border-radius:2px;overflow:hidden}
+.lang-toggle button{padding:0.3rem 0.65rem;font-size:0.68rem;letter-spacing:0.1em;font-family:'Outfit',sans-serif;font-weight:400;background:transparent;border:none;cursor:pointer;color:var(--muted);transition:all 0.2s}
+.lang-toggle button.active{background:var(--dark);color:white}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:72px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5vw 4vw 5vw 5vw;background:var(--white)}
+.hero-tag{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.hero-tag::before{content:'';display:block;width:28px;height:1px;background:var(--accent)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,5rem);font-weight:400;line-height:1.1;color:var(--dark);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-subtitle{font-size:1rem;line-height:1.85;color:var(--muted);max-width:440px;margin-bottom:2.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:0.75rem;padding:0.95rem 2rem;background:var(--dark);color:white;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;font-weight:400}
+.hero-cta:hover{background:var(--accent)}
+.hero-cta::after{content:'→';font-size:1rem}
+.hero-location{margin-top:3rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--taupe)}
+.hero-right{position:relative;overflow:hidden;background:var(--light)}
+.hero-right img{width:100%;height:100%;object-fit:cover;display:block;min-height:calc(100vh - 72px)}
+
+section{padding:7rem 5vw}
+.label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem}
+.label::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:400;color:var(--dark);line-height:1.2;margin-bottom:1.5rem}
+.title em{font-style:italic}
+
+.about{background:var(--off-white)}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.about-img-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--dark);color:white;padding:1.5rem;text-align:center}
+.about-img-badge .num{font-family:'Playfair Display',serif;font-size:2rem;display:block;line-height:1}
+.about-img-badge .txt{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7;margin-top:0.3rem;display:block}
+.about-body{font-size:0.95rem;line-height:1.9;color:var(--muted);margin-bottom:2rem}
+.about-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dark);margin-bottom:0.3rem}
+.about-cred{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+.firms{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:2rem}
+.firm-tag{padding:0.4rem 0.9rem;border:1px solid var(--stone);font-size:0.72rem;letter-spacing:0.06em;color:var(--muted)}
+
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--stone);margin-top:4rem}
+.svc{background:var(--white);padding:3rem;transition:all 0.35s;cursor:default;border-bottom:2px solid transparent}
+.svc:hover{background:var(--dark);border-bottom-color:var(--accent)}
+.svc:hover .svc-num,.svc:hover .svc-title,.svc:hover .svc-body,.svc:hover .svc-tag{color:var(--white)}
+.svc:hover .svc-tag{opacity:0.5}
+.svc-num{font-family:'Playfair Display',serif;font-size:0.8rem;color:var(--taupe);margin-bottom:1.5rem;transition:color 0.35s}
+.svc-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:1rem;line-height:1.3;transition:color 0.35s}
+.svc-body{font-size:0.85rem;line-height:1.85;color:var(--muted);margin-bottom:1.5rem;transition:color 0.35s}
+.svc-tag{font-size:0.7rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;transition:color 0.35s}
+
+.projects{background:var(--off-white)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:4rem;background:var(--stone)}
+.proj-card{background:var(--white);overflow:hidden;position:relative}
+.proj-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform 0.5s}
+.proj-card:hover .proj-img{transform:scale(1.03)}
+.proj-info{padding:2rem}
+.proj-cat{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem}
+.proj-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dark);margin-bottom:0.5rem}
+.proj-desc{font-size:0.83rem;line-height:1.8;color:var(--muted)}
+
+.process{background:var(--dark)}
+.process .label{color:var(--taupe)}
+.process .label::before{background:var(--taupe)}
+.process .title{color:var(--white)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border-top:1px solid rgba(255,255,255,0.08)}
+.step{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,0.08)}
+.step:last-child{border-right:none}
+.step-n{font-family:'Playfair Display',serif;font-size:3.5rem;color:rgba(140,110,82,0.7);line-height:1;margin-bottom:1.5rem}
+.step-t{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);margin-bottom:0.75rem;font-weight:400}
+.step-b{font-size:0.82rem;line-height:1.8;color:rgba(255,255,255,0.45)}
+
+.gallery-masonry{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:4rem;background:var(--stone)}
+.g-item{overflow:hidden;background:var(--light);min-height:160px}
+.g-item img{width:100%;height:160px;object-fit:cover;display:block;transition:transform 0.5s}
+.g-item:hover img{transform:scale(1.04)}
+.g-item.tall{grid-row:span 2}
+.g-item.tall img{height:323px}
+.g-item.wide{grid-column:span 2}
+.g-item.wide img{height:160px}
+
+.creds{background:var(--off-white)}
+.creds-inner{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.creds-firms{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.cred-row{display:flex;align-items:center;gap:1.5rem;padding:1.2rem 1.5rem;background:var(--white);border-left:3px solid var(--accent)}
+.cred-icon{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--accent);min-width:24px}
+.cred-text{font-size:0.85rem;color:var(--text);font-weight:400}
+.cred-sub{font-size:0.75rem;color:var(--muted);margin-top:0.1rem}
+
+.testimonials{background:var(--white)}
+.testi-header{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-bottom:4rem;align-items:end}
+.testi-note{font-size:0.85rem;line-height:1.8;color:var(--muted);padding:2rem;background:var(--off-white);border-left:3px solid var(--stone)}
+.testi-coming{background:var(--off-white);padding:3rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:1rem}
+.testi-coming span{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--taupe)}
+.testi-coming::before,.testi-coming::after{content:'';display:block;width:40px;height:1px;background:var(--stone)}
+
+.contact-section{background:var(--dark)}
+.contact-section .label{color:var(--taupe)}
+.contact-section .label::before{background:var(--taupe)}
+.contact-section .title{color:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:4rem}
+.contact-info-text{font-size:0.9rem;line-height:1.9;color:rgba(255,255,255,0.5);margin-bottom:2.5rem}
+.contact-details{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:center;gap:1rem}
+.contact-item-dot{width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.contact-item a{font-size:0.85rem;color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.2s}
+.contact-item a:hover{color:white}
+.contact-form{display:flex;flex-direction:column;gap:0.75rem}
+.contact-form input,.contact-form textarea,.contact-form select{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:0.9rem 1.1rem;font-family:'Outfit',sans-serif;font-size:0.85rem;color:white;outline:none;transition:border 0.3s;width:100%}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,0.3)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(255,255,255,0.3)}
+.contact-form select option{background:var(--dark)}
+.contact-form textarea{height:110px;resize:none}
+.contact-form button{padding:1rem;background:var(--accent);color:white;font-family:'Outfit',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;transition:background 0.3s}
+.contact-form button:hover{background:var(--brown)}
+
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,0.05);padding:4rem 5vw 2rem;display:flex;flex-direction:column;align-items:center;gap:2rem}
+.footer-brand{display:flex;flex-direction:column;align-items:center;gap:1rem;text-decoration:none}
+.footer-brand img{height:120px;width:auto;opacity:0.85;filter:invert(1)}
+.footer-brand-name{font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:0.15em;color:rgba(255,255,255,0.6)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.7)}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.2);letter-spacing:0.05em}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <img class="nav-brand-logo" id="nav-logo" src="" alt="VRS">
+      <div class="nav-brand-name">
+        Vineyard Rose Studios
+        <span>Architecture & Design</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about"><span class="en">About</span><span class="es">Nosotros</span></a></li>
+      <li><a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a></li>
+      <li><a href="#projects"><span class="en">Projects</span><span class="es">Proyectos</span></a></li>
+      <li><a href="#gallery"><span class="en">Gallery</span><span class="es">Galería</span></a></li>
+      <li><a href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a></li>
+      <li>
+        <div class="lang-toggle">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-es" onclick="setLang('es')">ES</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-tag"><span class="en">Architecture & Interior Design</span><span class="es">Arquitectura y Diseño de Interiores</span></p>
+    <h1 class="hero-title">
+      <span class="en">Turning your<br><em>vision</em> into<br>reality.</span>
+      <span class="es">Convirtiendo<br>tu <em>visión</em> en<br>realidad.</span>
+    </h1>
+    <p class="hero-subtitle">
+      <span class="en">A creative studio specializing in architectural design, interior architecture, and development consulting — serving clients across the U.S. and Hispano America.</span>
+      <span class="es">Un estudio creativo especializado en diseño arquitectónico, arquitectura de interiores y consultoría de desarrollo — atendiendo clientes en EE.UU. e Hispanoamérica.</span>
+    </p>
+    <a href="#contact" class="hero-cta">
+      <span class="en">Start your project</span>
+      <span class="es">Inicia tu proyecto</span>
+    </a>
+    <p class="hero-location">Pittsburgh, PA · <span class="en">U.S. & Hispano America</span><span class="es">EE.UU. e Hispanoamérica</span></p>
+  </div>
+  <div class="hero-right">
+    <img id="hero-img" src="" alt="Vineyard Rose Studios">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img id="sara-img" src="" alt="Sara Uribe" style="width:100%;aspect-ratio:3/4;object-fit:cover">
+      <div class="about-img-badge">
+        <span class="num">10+</span>
+        <span class="txt"><span class="en">Years</span><span class="es">Años</span></span>
+      </div>
+    </div>
+    <div>
+      <p class="label"><span class="en">About us</span><span class="es">Nosotros</span></p>
+      <h2 class="title"><span class="en">Passion for<br><em>design excellence</em></span><span class="es">Pasión por la<br><em>excelencia en diseño</em></span></h2>
+      <p class="about-body">
+        <span class="en">Vineyard Rose Studio is led by architect and NCARB member Sara Uribe Valderrama, a graduate of Chatham University with a Master's in Interior Architecture. With over a decade of experience in architectural design and project management, Sara brings a deeply personal and research-driven approach to every project.<br><br>She has collaborated with respected firms in the Pittsburgh area and is passionate about creating spaces that reflect her clients' identity, lifestyle, and vision.</span>
+        <span class="es">Vineyard Rose Studio está dirigido por la arquitecta y miembro NCARB Sara Uribe Valderrama, egresada de Chatham University con maestría en Arquitectura de Interiores. Con más de una década de experiencia en diseño arquitectónico y gestión de proyectos, Sara aporta un enfoque profundamente personal a cada proyecto.<br><br>Ha colaborado con firmas reconocidas en Pittsburgh y es apasionada por crear espacios que reflejen la identidad y visión de sus clientes.</span>
+      </p>
+      <p class="about-name">Sara Uribe Valderrama</p>
+      <p class="about-cred">Architect · NCARB · M.S. Interior Architecture · Chatham University</p>
+      <div class="firms">
+        <span class="firm-tag">Oden Studios</span>
+        <span class="firm-tag">IKM Architecture</span>
+        <span class="firm-tag">King of Kings Construction</span>
+        <span class="firm-tag">NCARB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="label"><span class="en">What we offer</span><span class="es">Lo que ofrecemos</span></p>
+  <h2 class="title"><span class="en">Our <em>services</em></span><span class="es">Nuestros <em>servicios</em></span></h2>
+  <div class="services-grid">
+    <div class="svc"><p class="svc-num">01</p><h3 class="svc-title"><span class="en">Architectural Design</span><span class="es">Diseño Arquitectónico</span></h3><p class="svc-body"><span class="en">From concept development to construction documents and project management. New construction, renovations, additions, and adaptive reuse for commercial and residential projects.</span><span class="es">Desde el desarrollo conceptual hasta los documentos de construcción. Nueva construcción, renovaciones, adiciones y reutilización adaptativa para proyectos comerciales y residenciales.</span></p><p class="svc-tag">Design · Plans · 3D Renders · Permits</p></div>
+    <div class="svc"><p class="svc-num">02</p><h3 class="svc-title"><span class="en">Interior Architectural Design</span><span class="es">Diseño Arquitectónico de Interiores</span></h3><p class="svc-body"><span class="en">A harmonious blend of aesthetics and functionality that reflects your lifestyle or brand identity. From space planning to furnishings and material selection.</span><span class="es">Una combinación armoniosa de estética y funcionalidad que refleja tu estilo de vida o identidad de marca. Desde planificación de espacios hasta selección de mobiliario.</span></p><p class="svc-tag"><span class="en">Furnishings · Space Planning · Branding</span><span class="es">Mobiliario · Planificación · Branding</span></p></div>
+    <div class="svc"><p class="svc-num">03</p><h3 class="svc-title"><span class="en">Development Consulting</span><span class="es">Consultoría de Desarrollo</span></h3><p class="svc-body"><span class="en">Advisory services guiding developers through planning and feasibility stages — zoning analysis, land use regulations, and development potential for projects in the U.S. and Hispano America.</span><span class="es">Asesoría para guiar a desarrolladores en planificación y factibilidad — análisis de zonificación y potencial de desarrollo en EE.UU. e Hispanoamérica.</span></p><p class="svc-tag"><span class="en">U.S. & Hispano America · English & Spanish</span><span class="es">EE.UU. e Hispanoamérica · Inglés y Español</span></p></div>
+    <div class="svc"><p class="svc-num">04</p><h3 class="svc-title"><span class="en">Design Consultation</span><span class="es">Consulta de Diseño</span></h3><p class="svc-body"><span class="en">Personalized sessions to identify the challenges and opportunities of your project, available at any stage of your residential or commercial development. We speak English and Spanish.</span><span class="es">Sesiones personalizadas para identificar los desafíos de tu proyecto, disponibles en cualquier etapa de tu desarrollo. Hablamos inglés y español.</span></p><p class="svc-tag"><span class="en">On-demand · Worldwide · Virtual or In-person</span><span class="es">A demanda · Internacional · Virtual o Presencial</span></p></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <p class="label"><span class="en">Portfolio</span><span class="es">Portafolio</span></p>
+  <h2 class="title"><span class="en">Selected <em>projects</em></span><span class="es"><em>Proyectos</em> destacados</span></h2>
+  <div class="projects-grid">
+    <div class="proj-card"><img class="proj-img" id="proj1-img" src="" alt="Comayaguela"><div class="proj-info"><p class="proj-cat"><span class="en">Healthcare · Community</span><span class="es">Salud · Comunidad</span></p><h3 class="proj-name">Comayaguela Primary Health Care Community Center</h3><p class="proj-desc"><span class="en">A community primary care health center in Tegucigalpa, Honduras — designed to address infrastructure insufficiency and adaptability to catastrophic events such as pandemics and natural disasters.</span><span class="es">Centro comunitario de salud en Tegucigalpa, Honduras — diseñado para atender la insuficiencia de infraestructura y la adaptabilidad ante eventos catastróficos como pandemias.</span></p></div></div>
+    <div class="proj-card"><img class="proj-img" id="proj2-img" src="" alt="La Reina del Lago"><div class="proj-info"><p class="proj-cat"><span class="en">Hospitality · Luxury</span><span class="es">Hospitalidad · Lujo</span></p><h3 class="proj-name">La Reina del Lago — All Inclusive Lodge</h3><p class="proj-desc"><span class="en">A luxury all-inclusive lodge in Patagonia's remote Aysen Region, Chile. Designed to create a remarkable contrast between the immense exterior landscape and the intimate comfort of interior spaces.</span><span class="es">Un lodge de lujo todo incluido en la Patagonia, Chile. Diseñado para crear un contraste entre el inmenso paisaje exterior y la comodidad íntima de los espacios interiores.</span></p></div></div>
+    <div class="proj-card"><img class="proj-img" id="proj3-img" src="" alt="Scandinavian Suite"><div class="proj-info"><p class="proj-cat"><span class="en">Residential · Interior Design</span><span class="es">Residencial · Diseño de Interiores</span></p><h3 class="proj-name"><span class="en">Scandinavian Inspired Master Suite</span><span class="es">Suite Principal de Inspiración Escandinava</span></h3><p class="proj-desc"><span class="en">A master suite with movable wooden panels that transform the space from an open integrated area to separate rooms — rooted in the simplicity of Scandinavian design.</span><span class="es">Suite principal con paneles de madera móviles que transforman el espacio — arraigada en la simplicidad del diseño escandinavo.</span></p></div></div>
+    <div class="proj-card"><img class="proj-img" id="proj4-img" src="" alt="Braddock"><div class="proj-info"><p class="proj-cat"><span class="en">Adaptive Reuse · Commercial</span><span class="es">Reutilización Adaptativa · Comercial</span></p><h3 class="proj-name">Braddock Pop-Up Shop Market</h3><p class="proj-desc"><span class="en">Adaptive reuse of abandoned real estate in Braddock, PA — transforming a vacant building into a vibrant mixed-use space with pop-up retail, flexible offices, and urban agriculture terraces.</span><span class="es">Reutilización adaptativa en Braddock, PA — transformando un edificio vacío en un espacio de uso mixto con comercios pop-up, oficinas flexibles y terrazas de agricultura urbana.</span></p></div></div>
+  </div>
+</section>
+
+<section class="process">
+  <p class="label"><span class="en">How we work</span><span class="es">Cómo trabajamos</span></p>
+  <h2 class="title"><span class="en">From <em>concept</em><br>to completion</span><span class="es">Del <em>concepto</em><br>a la realidad</span></h2>
+  <div class="process-steps">
+    <div class="step"><div class="step-n">01</div><div class="step-t"><span class="en">Discovery</span><span class="es">Descubrimiento</span></div><div class="step-b"><span class="en">We listen carefully, understand your vision and define project goals together.</span><span class="es">Escuchamos, entendemos tu visión y definimos los objetivos juntos.</span></div></div>
+    <div class="step"><div class="step-n">02</div><div class="step-t"><span class="en">Concept Design</span><span class="es">Diseño Conceptual</span></div><div class="step-b"><span class="en">Creative exploration, schematic design, 3D imagery and material selections.</span><span class="es">Exploración creativa, diseño esquemático, imágenes 3D y selección de materiales.</span></div></div>
+    <div class="step"><div class="step-n">03</div><div class="step-t"><span class="en">Development</span><span class="es">Desarrollo</span></div><div class="step-b"><span class="en">Technical drawings, construction documents, permit sets and ADA compliance.</span><span class="es">Planos técnicos, documentos de construcción, permisos y cumplimiento ADA.</span></div></div>
+    <div class="step"><div class="step-n">04</div><div class="step-t"><span class="en">Completion</span><span class="es">Entrega</span></div><div class="step-b"><span class="en">Project management and coordination to deliver seamless architectural solutions.</span><span class="es">Gestión y coordinación para entregar soluciones arquitectónicas impecables.</span></div></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <p class="label"><span class="en">Our work</span><span class="es">Nuestro trabajo</span></p>
+  <h2 class="title"><span class="en">Design <em>gallery</em></span><span class="es"><em>Galería</em> de diseño</span></h2>
+  <div class="gallery-masonry" id="gallery-grid"></div>
+</section>
+
+<section class="creds">
+  <div class="creds-inner">
+    <div>
+      <p class="label"><span class="en">Credentials & Experience</span><span class="es">Credenciales y Experiencia</span></p>
+      <h2 class="title"><span class="en">Built on<br><em>expertise</em></span><span class="es">Construido sobre<br><em>experiencia</em></span></h2>
+      <p style="font-size:0.9rem;line-height:1.85;color:var(--muted);margin-top:1rem"><span class="en">Sara Uribe brings a rigorous academic background and professional experience spanning healthcare, hospitality, residential, and commercial architecture across the United States and Latin America.</span><span class="es">Sara Uribe aporta formación académica rigurosa y experiencia profesional en arquitectura de salud, hospitalidad, residencial y comercial en EE.UU. y América Latina.</span></p>
+    </div>
+    <div class="creds-firms">
+      <div class="cred-row"><span class="cred-icon">✦</span><div><div class="cred-text">NCARB Member</div><div class="cred-sub"><span class="en">National Council of Architectural Registration Boards</span><span class="es">Consejo Nacional de Juntas de Registro Arquitectónico</span></div></div></div>
+      <div class="cred-row"><span class="cred-icon">✦</span><div><div class="cred-text">M.S. Interior Architecture</div><div class="cred-sub">Chatham University, Pittsburgh PA</div></div></div>
+      <div class="cred-row"><span class="cred-icon">✦</span><div><div class="cred-text">Oden Studios</div><div class="cred-sub">Pittsburgh, PA</div></div></div>
+      <div class="cred-row"><span class="cred-icon">✦</span><div><div class="cred-text">IKM Architecture</div><div class="cred-sub">Pittsburgh, PA</div></div></div>
+      <div class="cred-row"><span class="cred-icon">✦</span><div><div class="cred-text">King of Kings Construction</div><div class="cred-sub">Pittsburgh, PA</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="testi-header">
+    <div>
+      <p class="label"><span class="en">Client testimonials</span><span class="es">Testimonios de clientes</span></p>
+      <h2 class="title"><span class="en">What our clients<br><em>say</em></span><span class="es">Lo que dicen<br>nuestros <em>clientes</em></span></h2>
+    </div>
+    <div class="testi-note"><span class="en">We are currently collecting testimonials from our valued clients. We look forward to sharing their experiences soon. Feel free to reach out to us directly — we'd love to discuss how we can bring your vision to life.</span><span class="es">Actualmente estamos recopilando los testimonios de nuestros clientes. Pronto los compartiremos. No dudes en contactarnos — nos encantaría hablar sobre cómo podemos hacer realidad tu visión.</span></div>
+  </div>
+  <div class="testi-coming"><span><span class="en">Client testimonials coming soon</span><span class="es">Próximamente testimonios de clientes</span></span></div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="label"><span class="en">Get in touch</span><span class="es">Contáctanos</span></p>
+  <h2 class="title"><span class="en">Let's build<br>something <em>great</em></span><span class="es">Construyamos<br>algo <em>extraordinario</em></span></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-info-text"><span class="en">Ready to bring your design vision to life? Whether you're planning a new build, renovation, interior design project, or need development consulting across the U.S. or Hispano America — we're here to help. We work in English and Spanish.</span><span class="es">¿Listo para dar vida a tu visión? Ya sea nueva construcción, renovación, diseño interior o consultoría en EE.UU. o Hispanoamérica — estamos aquí. Trabajamos en inglés y español.</span></p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="contact-item-dot"></div><a href="tel:4128741807">412-874-1807</a></div>
+        <div class="contact-item"><div class="contact-item-dot"></div><a href="mailto:info@vineyardrosestudio.com">info@vineyardrosestudio.com</a></div>
+        <div class="contact-item"><div class="contact-item-dot"></div><a href="#">230 Chalfont Street, Pittsburgh PA 15210</a></div>
+        <div class="contact-item"><div class="contact-item-dot"></div><a href="#">Facebook · Instagram · TikTok</a></div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false">
+      <input type="text" placeholder="Name / Nombre">
+      <input type="email" placeholder="Email">
+      <input type="tel" placeholder="Phone / Teléfono">
+      <select><option value="" disabled selected>Service / Servicio</option><option>Architectural Design</option><option>Interior Design</option><option>Development Consulting</option><option>Design Consultation</option></select>
+      <textarea placeholder="Message / Mensaje"></textarea>
+      <button type="submit"><span class="en">Send message</span><span class="es">Enviar mensaje</span></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="footer-brand">
+    <img id="footer-logo" src="" alt="VRS">
+    <span class="footer-brand-name">Vineyard Rose Studios</span>
+  </a>
+  <div class="footer-bottom"><div class="footer-links">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+  </div>
+  <span class="footer-copy">© 2026 Vineyard Rose Studios · Pittsburgh, PA</span></div>
+</footer>
+
+<script>
+// Try multiple extensions for each image
+function tryImg(el, basenames) {
+  const exts = ['.png','.jpg','.jpeg','.JPG','.PNG','.JPEG','.webp'];
+  let tried = 0;
+  function next() {
+    if (tried >= basenames.length * exts.length) { el.style.display='none'; return; }
+    const base = basenames[Math.floor(tried / exts.length)];
+    const ext = exts[tried % exts.length];
+    el.src = 'fotos/' + base + ext;
+    tried++;
+  }
+  el.onerror = next;
+  next();
+}
+
+// Logo
+tryImg(document.getElementById('nav-logo'), ['logo','Studios_logo','studios_logo']);
+tryImg(document.getElementById('footer-logo'), ['logo','Studios_logo','studios_logo']);
+
+// Hero
+tryImg(document.getElementById('hero-img'), ['hero','Generated_Image_January_12__2026_-_3_57PM','Gemini_Generated_Image_bkboq7bkboq7bkbo']);
+
+// Sara
+tryImg(document.getElementById('sara-img'), ['sara','WhatsApp_Image_2026-01-20_at_11_59_35']);
+
+// Projects
+tryImg(document.getElementById('proj1-img'), ['proj_healthcare','proj_healthcare.jp']);
+tryImg(document.getElementById('proj2-img'), ['proj_lodge','proj_lod...jpg','proj_reina']);
+tryImg(document.getElementById('proj3-img'), ['proj_suite','proj_suite.jpg','proj_scandinavian']);
+tryImg(document.getElementById('proj4-img'), ['proj_braddock','proj_br...dock','proj_brad']);
+
+// Gallery - tries all possible names
+const galleryFiles = [
+  ['baño'],
+  ['gal_cocina1'],
+  ['gal_cocina2'],
+  ['gal_exterior1'],
+  ['gal_exterior2'],
+  ['gal_exterior3'],
+  ['gal_interior'],
+  ['gal_oficina'],
+  ['gal_oficina2'],
+  ['gal_patio'],
+  ['gal_plano1'],
+  ['gal_plano2'],
+  ['gal_plano4'],
+  ['gal_sala1'],
+  ['gal_sala2'],
+];
+const grid = document.getElementById('gallery-grid');
+const classes = ['wide','','tall','','','wide','','','','','','','','',''];
+galleryFiles.forEach((names, i) => {
+  const div = document.createElement('div');
+  div.className = 'g-item' + (classes[i] ? ' '+classes[i] : '');
+  const img = document.createElement('img');
+  img.alt = '';
+  img.style.cssText = 'width:100%;height:100%;min-height:220px;object-fit:cover;display:block';
+  div.appendChild(img);
+  grid.appendChild(div);
+  tryImg(img, names);
+});
+
+function setLang(l){
+  document.getElementById('html-root').className='lang-'+l;
+  document.getElementById('btn-en').className=l==='en'?'active':'';
+  document.getElementById('btn-es').className=l==='es'?'active':'';
+}
+</script>
+</body>
+</html>
